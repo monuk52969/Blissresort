@@ -1,0 +1,58 @@
+.marquee-wrapper {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  padding: 1.5rem 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  z-index: 10;
+  border-radius: 100px;
+  /* Rounded corners as requested */
+  margin: 0 1rem;
+  /* Added margin so the rounded corners are visible */
+}
+
+.marquee {
+  width: 100vw;
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.marquee-content {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll 50s linear infinite;
+  /* Increased scroll speed */
+  width: max-content;
+}
+
+.marquee-text {
+  font-family: 'PP Neue Corp Tight', sans-serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.marquee-dot {
+  font-size: clamp(2rem, 3vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-33.33%);
+  }
+}

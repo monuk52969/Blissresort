@@ -1,0 +1,76 @@
+/* Smooth Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Optimize scroll performance with GPU acceleration */
+body {
+  will-change: transform;
+}
+
+section,
+.scroll-section {
+  will-change: transform;
+}
+
+/* Smooth animations during scroll */
+@supports (scroll-behavior: smooth) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Fade in elements during scroll */
+[data-fade-in] {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+[data-fade-in].active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Stagger items */
+[data-stagger-item] {
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+}
+
+[data-stagger-item].active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Parallax elements */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* Section pin effect optimization */
+.pinned-section {
+  will-change: position;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-fade-in],
+  [data-stagger-item],
+  [data-parallax] {
+    opacity: 1;
+    transform: none;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

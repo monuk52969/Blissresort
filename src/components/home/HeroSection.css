@@ -1,0 +1,281 @@
+  @import url('https://fonts.googleapis.com/css2?family=Gloock&display=swap');
+
+  .hero-section-wrapper {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-color);
+    overflow: hidden;
+    /* Use the exact visual style required from the Codrops demo */
+    background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAACWCAYAAAA8AXHiAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3gMbBAcy//37pAAAAxlJREFUeNrt2LENwzAMQ1ER+0/Z9g/v4qXw4iWwQIAAAQIEcDzf991/11zX9eX61+v1K/N8Ps+b//N93z7/XNf17XoAgPUH1h9Yf2D9gfUH1h9Yf2D9gfUH1h9Yf2D9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9QfWXznfWvz3/4H1B9YfWH9g/YH1B9YfWH9g/YH1B9YfWH/VfGvx3/8H1h9Yf2D9gfUH1h9Yf2D9gfUH1h9Yf2D9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2B9VfOtxX//H1h/YP2B9QfWH1h/YP2B9QfWH1h/YP2C9w/1i2P5BwAAAAASUVORK5CYII='), radial-gradient(circle, var(--bg-color) 0%, var(--surface-color-light, #111) 100%);
+    background-size: 150px, 100% 100vh;
+  }
+
+  .hero-main {
+    display: block;
+    width: 100%;
+    height: 100vh;
+  }
+
+  /* Loading state */
+  .loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+  }
+
+  .loader {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    animation: loaderAnim 0.5s linear infinite alternate forwards;
+  }
+
+  @keyframes loaderAnim {
+    0% {
+      transform: scale(0.5);
+      opacity: 0.4;
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  /* Removed Gloock font usage, falling back to global standard sans-serif (Outfit) */
+
+  .scene {
+    perspective: 1000px;
+    overflow: hidden;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    left: 0;
+    top: 0;
+  }
+
+  .card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity;
+  }
+
+  .card__img {
+    width: 6em; /* Smaller circular image sizes for tightness */
+    border-radius: 8px; /* Slightly more rounded */
+    aspect-ratio: 2/3;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255,255,255,0.1); /* Deeper subtle shadows */
+  }
+
+  .headings {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .headings__main {
+    font-family: 'PP Neue Corp Tight', sans-serif;
+    line-height: 0.9;
+    /* Tighter line-height for this specific font */
+    font-size: clamp(2rem, 1.5rem + 4vw, 5rem); /* Decreased text size */
+    /* Slightly larger for impact */
+    margin: 0;
+    text-shadow: none;
+    /* Removed heavy drop shadow for standard light theme text */
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .headings_subtitle {
+    font-family: 'Space Mono', monospace; 
+    line-height: 1;
+    font-size: clamp(0.75rem, 0.5rem + 1vw, 1rem); 
+    margin-bottom: 2rem; /* Balanced with CTA margin */
+    letter-spacing: 0.3em;
+    font-weight: 500;
+    color: var(--accent-color);
+    text-transform: uppercase;
+  }
+
+  .hero-cta-wrapper {
+    margin-top: 2rem; /* Reduced to balance with subtitle and perfectly center the main heading */
+    pointer-events: auto; 
+  }
+
+  .hero-cta {
+    font-family: 'PP Neue Corp Tight', sans-serif;
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all var(--transition-normal);
+    box-shadow: 0 10px 20px rgba(225, 119, 13, 0.3);
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-3px);
+    background-color: var(--accent-hover);
+    box-shadow: 0 15px 25px rgba(225, 119, 13, 0.4);
+  }
+
+  /* --- New Bulk Elements --- */
+
+  .hero-description {
+    max-width: 600px;
+    margin: 2rem auto 0;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85); /* Slightly brighter for better contrast against spinning images */
+    font-family: inherit;
+    font-weight: 400; /* Bolder to stand out from background */
+    text-transform: none; /* Override the headings uppercase */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5); /* Add subtle shadow for legibility over images */
+  }
+
+  .hero-badges {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none; /* Let clicks pass through */
+    z-index: 5;
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .hero-badge-left {
+    left: 5%;
+    text-align: left;
+  }
+
+  .hero-badge-right {
+    right: 5%;
+    text-align: right;
+  }
+
+  .badge-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-color);
+  }
+
+  .badge-value {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .hero-scroll-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: var(--accent-color);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(200%);
+    }
+  }
+
+  /* Hide badges on smaller screens to prevent overlapping */
+  @media screen and (max-width: 900px) {
+    .hero-badges {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 53em) {
+    .card__img {
+      width: 10em; /* Reduced desktop image size to keep it tighter and let headings breathe */
+    }
+  }

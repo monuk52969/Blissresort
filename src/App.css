@@ -1,0 +1,45 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  will-change: transform;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Optimize performance */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU acceleration for sections */
+section {
+  contain: layout style paint;
+}
+
+/* Scroll trigger animations */
+[data-fade-in],
+[data-fade-in] * {
+  will-change: opacity, transform;
+}
+
+[data-parallax] {
+  will-change: transform;
+}
+
+/* Smooth page transitions */
+.scroll-section {
+  will-change: auto;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
